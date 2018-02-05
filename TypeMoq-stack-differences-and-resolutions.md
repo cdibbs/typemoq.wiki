@@ -5,7 +5,7 @@ When coming to TypeMoq from other stacks (particularly .NET's Moq), you'll encou
 ## Running the mocked constructor
 
 ### Problem
-TypeMoq unexpectedly runs the constructor of mocked class.
+TypeMoq unexpectedly runs the constructor of the mocked class.
 ```typescript
 class Widget {
   private internalState: any;
@@ -16,11 +16,11 @@ class Widget {
   private doSomething() { /* ... */ }
 }
 
-let widgetMock = TypeMoq.Mock.ofType<IWidget>(Widget);
+let widgetMock: TypeMoq.IMock<IWidget> = TypeMoq.Mock.ofType<IWidget>(Widget);
 ```
 
 ### Solution
-Mock the class instead of the interface.
+Mock _only_ the class instead of the interface.
 ```typescript
 let widgetMock: TypeMoq.IMock<IWidget> = TypeMoq.Mock.ofType<Widget>();
 ```
