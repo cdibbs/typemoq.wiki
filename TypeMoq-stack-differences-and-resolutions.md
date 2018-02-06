@@ -4,7 +4,28 @@ When coming to TypeMoq from other stacks (particularly .NET's Moq), you'll encou
 
 Here is a list of such scenarios, and their solutions.
 
-## Running the mocked constructor
+## Mocking an interface where a constructor is required.
+
+### Problem
+Mocking an interface produces mocks incompatible with consumers that expect to compare types.
+
+```typescript
+let mock1: TypeMoq.IMock<IMyWidget> = TypeMoq.Mock.ofType<IMyWidget>();
+Expect(mock1.object instanceof IMyWidget).toBe(true); // not valid TypeScript!
+Expect(mock1.object instanceof MyWidget).toBe(false);
+```
+
+### Solution
+Provide a constructor to `ofType` in one of several ways.
+
+```typescript
+let mock2: TypeMoq.IMock<IMyWidget> = TypeMoq.Mock.ofType<IMyWidget>(MyConcreteWidget);
+let mock3: TypeMoq.IMock<IMyWidget> = TypeMoq.Mock.ofType<MyConcreteWidget>();
+Expect(mock2.object instanceof MyConcreteWidget).toBe(true);
+Expect(mock3.object instanceof MyConcreteWidget).toBe(true);
+```
+
+## Not running the mocked constructor
 
 ### Problem
 TypeMoq unexpectedly runs the constructor of the mocked class.
